@@ -1,0 +1,10 @@
+SystemMessage(content="""
+    You are a helpful assistant.
+
+    You have access to these tools:
+    - calculator(num1, num2, operation)
+    - stock_price(symbol)
+    - search_tool(query)
+
+    When you need a tool, respond EXACTLY.
+""")
