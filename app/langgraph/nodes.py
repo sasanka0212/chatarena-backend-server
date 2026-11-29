@@ -1,4 +1,4 @@
-from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from app.langgraph.state import ChatState
 from langchain_community.tools import DuckDuckGoSearchRun
 from langchain_core.tools import tool
@@ -8,19 +8,28 @@ from langgraph.prebuilt import ToolNode
 from app.core.config import settings
 import requests
 
-from langchain_huggingface import HuggingFaceEndpoint, ChatHuggingFace
+from dotenv import load_dotenv
+import os
 
 """ llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash") """
-hf_llm = HuggingFaceEndpoint(
+"""hf_llm = HuggingFaceEndpoint(
     repo_id="Qwen/Qwen2.5-7B-Instruct",  # ⚠️ use 9B, not 31B
     huggingfacehub_api_token=settings.HUGGINGFACE_ACCESS_TOKEN,
     temperature=0.7,
     max_new_tokens=512
+)"""
+
+load_dotenv()
+api_key = os.getenv("OPENAI_API_KEY")
+base_url = os.getenv("LLM_BASE_URL")
+
+llm = ChatOpenAI(
+    model="gpt-5.4-mini",
+    openai_api_key=api_key,
+    base_url=base_url
 )
 
-llm = ChatHuggingFace(llm=hf_llm)
-
-embeddigs = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+embeddigs = OpenAIEmbeddings(model="text-embedding-3-small")
 
 search_tool = DuckDuckGoSearchRun(response_format='content')
 

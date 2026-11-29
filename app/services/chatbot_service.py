@@ -1,5 +1,5 @@
 from app.langgraph.graph import chatbot
-from langchain_core.messages import HumanMessage, AIMessage
+from langchain_core.messages import HumanMessage, AIMessage, AIMessageChunk
 
 async def generate_reply_stream(history, user_input, session_id):
     final_response = ""
@@ -24,7 +24,7 @@ async def generate_reply_stream(history, user_input, session_id):
 
         last_msg = messages[-1]
 
-        if isinstance(last_msg, AIMessage):
+        if isinstance(last_msg, AIMessageChunk) and last_msg.content:
             content = last_msg.content
             print(last_msg)
             if content:
